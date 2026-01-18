@@ -1,706 +1,158 @@
-🇦🇪 UAE Smart Government AI Assistant
+# 🇦🇪 UAE Smart Government AI Assistant
+
+![UAE Government](https://img.shields.io/badge/UAE-Government-red)
+![Python](https://img.shields.io/badge/Python-3.8+-blue)
+![Streamlit](https://img.shields.io/badge/Streamlit-1.28+-green)
+![License](https://img.shields.io/badge/License-MIT-yellow)
+![Status](https://img.shields.io/badge/Status-Portfolio_Project-brightgreen)
+
+> **Enterprise-grade AI Assistant simulating UAE Government Services Portal**
+> 
+> **Portfolio Project • AI Engineering Demonstration • UAE/GCC Market Focus**
+
 <div align="center">
-https://img.shields.io/badge/UAE-Government-red
-https://img.shields.io/badge/Python-3.8%252B-blue
-https://img.shields.io/badge/AI-Enterprise--Grade-green
-https://img.shields.io/badge/License-MIT-yellow
-https://img.shields.io/badge/Status-Production%2520Ready-brightgreen
-
-Enterprise-grade AI Assistant for UAE Government Services
-
-Offline • Secure • Production-Ready • Portfolio Project
-
+  <img src="https://img.shields.io/github/stars/Hani-Reza/UAE-SMART-GOV-AI?style=social" alt="Stars">
+  <img src="https://img.shields.io/github/forks/Hani-Reza/UAE-SMART-GOV-AI?style=social" alt="Forks">
+  <img src="https://img.shields.io/github/last-commit/Hani-Reza/UAE-SMART-GOV-AI" alt="Last Commit">
 </div>
-📋 Table of Contents
-Overview
-Architecture
-Features
-Tech Stack
-Quick Start
-Project Structure
-Usage Examples
-Configuration
-Design Decisions
-Performance
-Future Enhancements
-Disclaimer
-License
-Contributing
-Contact
-Acknowledgments
 
-🏛️ Overview
-The UAE Smart Government AI Assistant is an enterprise-grade artificial intelligence system designed to provide accurate, secure, and professional guidance for UAE government services. Built entirely with open-source tools, this system demonstrates production-ready AI architecture suitable for government digital transformation initiatives.
+## 🎯 Overview
 
-🎯 Project Significance
-This portfolio project showcases:
+A professional **Streamlit-based AI Assistant** simulating a next-generation UAE Government services portal. This portfolio project demonstrates AI engineering and digital transformation capabilities for the UAE/GCC employment market.
 
-Real-world AI implementation for government services
+**Key Highlights:**
+- 🏛️ **UAE-Themed Professional UI** - National colors, clean design, responsive layout
+- 🤖 **AI-Powered Q&A** - Smart responses across 5+ government service categories
+- 🔐 **Simulated Verification** - Guest/Verified user modes with Emirates ID simulation
+- 📱 **Enterprise Architecture** - Modular design, session management, error handling
+- 🚨 **Emergency Services Integration** - Quick access to UAE emergency contacts
 
-Enterprise architecture patterns and best practices
+## 📋 Features
 
-Offline-first design ensuring data sovereignty
+### Core Functionality
+- **Intelligent Service Routing**: Visa, Traffic, Business, Utilities, General Information
+- **Context-Aware Responses**: Query-based answer generation with service-specific details
+- **User Verification System**: Simulated Emirates ID verification workflow
+- **Real-time Statistics**: Query tracking, system status, performance metrics
+- **Multi-language Ready**: Arabic/English interface support (toggle)
 
-Hallucination prevention through strict RAG implementation
+### UI/UX Excellence
+- **Premium Design**: UAE national colors (red, green, gold) with gradient effects
+- **Responsive Layout**: 3-column dashboard optimized for desktop and mobile
+- **Interactive Components**: Service cards, chat bubbles, emergency contacts
+- **Professional Animations**: Smooth transitions and loading indicators
 
-Professional UI/UX following government portal standards
+### Enterprise Features
+- **Session Management**: Persistent state across interactions
+- **Error Handling**: Graceful degradation with user guidance
+- **Performance Monitoring**: Real-time response time tracking
+- **Clean Architecture**: Separation of concerns, modular components
 
-🚀 Key Differentiators
-Feature	Implementation	Benefit
-Offline Operation	Local LLM (Ollama), FAISS, HuggingFace	No API costs, data sovereignty
-Strict Accuracy Control	Context-bound RAG with source verification	Prevents misinformation
-Arabic Support	Bilingual intent classification	Regional language coverage
-Enterprise Architecture	Modular design, configuration management	Scalability, maintainability
-Government Compliance	Professional tone, escalation paths, disclaimers	Suitable for public sector
-🏗️ Architecture
-System Architecture Diagram
-text
-┌─────────────────────────────────────────────────────────────────────────┐
-│                        CITIZEN INTERFACE LAYER                          │
-│  ┌──────────────────────────────────────────────────────────────────┐  │
-│  │                    Streamlit Web Application                      │  │
-│  │  • Government portal UI                                          │  │
-│  │  • Chat interface                                               │  │
-│  │  • Service category navigation                                  │  │
-│  └──────────────────────────────────────────────────────────────────┘  │
-├─────────────────────────────────────────────────────────────────────────┤
-│                         BUSINESS LOGIC LAYER                            │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────────┐    │
-│  │   Intent    │    │   Document  │    │    Response            │    │
-│  │ Classifier  │◄──►│  Retriever  │◄──►│   Generator           │    │
-│  │             │    │             │    │  (LLM + Context)       │    │
-│  └─────────────┘    └─────────────┘    └─────────────────────────┘    │
-├─────────────────────────────────────────────────────────────────────────┤
-│                           DATA LAYER                                    │
-│  ┌──────────────────────────────────────────────────────────────────┐  │
-│  │                  Government Documents Repository                  │  │
-│  │  • FAISS Vector Store (semantic search)                          │  │
-│  │  • Local Embeddings (HuggingFace)                                │  │
-│  │  • Category-based indexing                                       │  │
-│  └──────────────────────────────────────────────────────────────────┘  │
-├─────────────────────────────────────────────────────────────────────────┤
-│                         INFRASTRUCTURE LAYER                            │
-│  ┌─────────────┐    ┌─────────────┐    ┌─────────────────────────┐    │
-│  │   Ollama    │    │  Python     │    │    Configuration        │    │
-│  │   (LLaMA 3) │    │  Runtime    │    │     Management          │    │
-│  │             │    │             │    │                         │    │
-│  └─────────────┘    └─────────────┘    └─────────────────────────┘    │
-└─────────────────────────────────────────────────────────────────────────┘
-Data Flow
-User Input → Citizen submits query via web interface
+## 🛠️ Tech Stack
 
-Intent Classification → Query categorized into service domain
+**Frontend:**
+- ![Streamlit](https://img.shields.io/badge/Streamlit-FF4B4B?logo=streamlit&logoColor=white) - Web application framework
+- ![CSS3](https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white) - Custom styling with UAE theme
+- ![HTML5](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white) - Embedded components
 
-Document Retrieval → Relevant government documents fetched
+**Backend:**
+- ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) - Core logic and processing
+- ![Datetime](https://img.shields.io/badge/Datetime-000000?logo=python&logoColor=white) - Session and timing management
 
-Context Processing → Documents filtered and ranked by relevance
+**Key Libraries:**
+- `streamlit` - Web framework
+- `datetime` - Time/date operations
 
-LLM Generation → Response created with strict context enforcement
+## 🚀 Quick Start
 
-Quality Check → Confidence scoring and hallucination detection
+### Prerequisites
+- Python 3.8 or higher
+- Git (for cloning)
 
-Response Delivery → Formatted answer with sources and disclaimers
+### Installation
 
-✨ Features
-Core Capabilities
-🎯 Intelligent Service Routing
-Hybrid Intent Classification: Rule-based + statistical approach
+1. **Clone the repository**
+   ```bash
+   git clone https://github.com/Hani-Reza/UAE-SMART-GOV-AI.git
+   cd UAE-SMART-GOV-AI
 
-Bilingual Support: English and Arabic query understanding
-
-Confidence Scoring: Probability-based category assignment
-
-Service Categories: Visa, Traffic, Business, Utilities, General
-
-🔍 Advanced Document Retrieval
-Semantic Search: FAISS vector similarity matching
-
-Category Filtering: Service-specific document indexing
-
-Relevance Ranking: Multiple factor scoring algorithm
-
-Query Enhancement: Context-aware search optimization
-
-🤖 Professional Response Generation
-Local LLM: Ollama with LLaMA 3 model
-
-Context Enforcement: Strict RAG prevents hallucination
-
-Structured Responses: Government-appropriate formatting
-
-Source Citation: Document reference transparency
-
-🛡️ Enterprise-Grade Features
-Hallucination Prevention: Multiple verification layers
-
-Confidence Thresholds: Automatic human escalation
-
-Performance Monitoring: Real-time statistics and metrics
-
-Error Handling: Graceful degradation and user guidance
-
-Security & Compliance
-Feature	Implementation	Benefit
-Data Sovereignty	All processing local	No external data transfer
-Information Control	Responses limited to approved documents	Prevents misinformation
-Audit Trail	Session logging and query history	Accountability and improvement
-Professional Tone	Government-appropriate language	Maintains official standards
-Disclaimer System	Clear accuracy notices	Manages user expectations
-🛠️ Technology Stack
-Core Framework
-Component	Technology	Version	Purpose
-Frontend	Streamlit	1.28+	Government portal UI
-AI Framework	LangChain	0.1+	Pipeline orchestration
-Vector Database	FAISS	1.7+	High-performance similarity search
-Embeddings	Sentence Transformers	2.2+	Text vectorization
-LLM	Ollama + LLaMA 3	Latest	Local language model
-Document Processing	PyPDF, python-docx	3.17+, 1.1+	Multi-format support
-Supporting Libraries
-Category	Libraries	Purpose
-Configuration	PyYAML, python-dotenv	System configuration
-Data Processing	pandas, numpy	Analytics and statistics
-Validation	pydantic	Data validation
-Development	black, flake8, pytest	Code quality and testing
-System Requirements
-Resource	Minimum	Recommended
-Python	3.8+	3.10+
-RAM	8 GB	16 GB
-Storage	2 GB	5 GB
-OS	Windows 10+, macOS 10.15+, Linux	Latest stable
-🚀 Quick Start
-Prerequisites
-Python 3.8+ installed
-
-Ollama installed (Download)
-
-Git for version control
-
-Step-by-Step Installation
-1. Clone Repository
-bash
-git clone https://github.com/Hani-Reza/uae-smart-gov-ai.git
-cd uae-smart-gov-ai
-2. Install Ollama
-bash
-# Download and install from https://ollama.ai/
-
-# Pull LLaMA 3 model (takes 5-15 minutes depending on internet)
-ollama pull llama3
-
-# Verify installation
-ollama list
-3. Set Up Python Environment
-bash
-# Create virtual environment
+2. **Create virtual environment**
 python -m venv venv
 
-# Activate on Windows
+# Windows
 venv\Scripts\activate
 
-# Activate on Mac/Linux
+# Mac/Linux
 source venv/bin/activate
 
-# Install dependencies
+3. **install dependencies**
 pip install -r requirements.txt
-4. Prepare Data Directory
-bash
-# Create necessary directories
-mkdir -p data/government_docs
-mkdir -p models/embeddings
-
-# Verify sample documents exist
-ls data/government_docs/
-5. Run the Application
-bash
-# Start the AI Assistant
-streamlit run app.py
-
-# Open browser to: http://localhost:8501
-Verification Steps
-System Initialization
-
-Wait for "System Ready" message
-
-Check sidebar status shows "🟢 Operational"
-
-Verify documents loaded count
-
-Test Queries
-
-text
-How to renew Emirates ID?
-What are traffic fine payment methods?
-Business license requirements in Dubai?
-System Health
-
-Check response generation (should be 2-5 seconds)
-
-Verify sources are cited
-
-Confirm professional formatting
-
-📁 Project Structure
-text
-uae-smart-gov-ai/
-│
-├── 📄 app.py                    # Main Streamlit application
-├── 📄 requirements.txt          # Python dependencies
-├── 📄 README.md                # This documentation
-├── 📄 .gitignore              # Git ignore rules
-├── 📄 setup.py                # Package configuration (optional)
-│
-├── 📂 data/                   # Data directory
-│   ├── 📂 government_docs/    # Simulated government documents
-│   │   ├── 📄 visa_residency.txt
-│   │   ├── 📄 traffic_vehicles.txt
-│   │   ├── 📄 business_licensing.txt
-│   │   ├── 📄 utilities.txt
-│   │   └── 📄 general_info.txt
-│   └── 📂 sample_docs/        # Optional PDF examples
-│
-├── 📂 utils/                  # Core AI modules
-│   ├── 📄 __init__.py        # Package initialization
-│   ├── 📄 config.py          # System configuration
-│   ├── 📄 retriever.py       # FAISS vector store management
-│   ├── 📄 intents.py         # Intent classification
-│   └── 📄 prompts.py         # LLM response generation
-│
-└── 📂 models/                 # Model storage
-    └── 📂 embeddings/         # Embedding models cache
-
-File Descriptions
-File	Purpose	Key Components
-app.py	Main application entry point	UI setup, session management, pipeline orchestration
-utils/config.py	System configuration	Paths, model settings, government contacts
-utils/retriever.py	Document retrieval engine	FAISS integration, semantic search, caching
-utils/intents.py	Query classification	Bilingual patterns, confidence scoring, learning
-utils/prompts.py	Response generation	LLM integration, hallucination prevention, formatting
-
-
-🎯 Usage Examples
-Example Queries by Category
-🏠 Visa & Residency
-text
-"如何更新我的阿联酋身份证？" (Chinese)
-"How to renew Emirates ID?"
-"Golden visa eligibility for investors"
-"Family visa salary requirements"
-"Overstaying fine calculation"
-
-🚗 Traffic & Vehicles
-text
-"كيف أدفع غرامات المرور؟" (Arabic)
-"Pay traffic fines online Dubai"
-"Vehicle registration renewal process"
-"New driving license requirements"
-"Salik tag registration"
-
-🏢 Business Licensing
-text
-"如何申请迪拜营业执照？" (Chinese)
-"Start business in Dubai free zone"
-"Company formation requirements"
-"Trade license renewal fees"
-"DED commercial license process"
-
-💡 Utilities
-text
-"فاتورة ديوا كيفية الدفع" (Arabic)
-"DEWA bill payment methods"
-"New electricity connection Abu Dhabi"
-"Water consumption saving tips"
-"Utility bill dispute process"
-
-ℹ️ General Information
-text
-"UAE government office hours"
-"Contact Ministry of Interior"
-"Public holidays 2024"
-"Smart government services"
-"Official government websites"
-
-Expected Responses
-Query: "How to renew Emirates ID?"
-Response:
-
-text
-To renew your Emirates ID, follow these steps:
-
-1. **Start Early**: Begin renewal process 30 days before expiry
-2. **Online Application**:
-   • Visit ICA website (https://ica.gov.ae) or use ICA UAE app
-   • Submit passport copy and recent photograph
-   • Pay renewal fees: AED 370 for 5 years
-
-3. **Biometrics Appointment**:
-   • Book appointment at typing center
-   • Provide fingerprints and new photo
-   • Bring old Emirates ID and passport
-
-4. **Collection**:
-   • Delivery to address: AED 50
-   • Self-collection from post office
-   • Processing time: 5-10 working days
-
-**Required Documents**:
-• Current Emirates ID
-• Passport with minimum 6 months validity
-• Recent passport-sized photograph
-
-**Important Notes**:
-• Clear all fines before renewal
-• Update personal information if changed
-• Keep digital copy of application receipt
-
-**Contact**: ICA Call Center: 600-522-222
-
-*Information based on official ICA documents. Verify details for individual cases.*
-
-⚙️ Configuration
-System Configuration (config.py)
-Key configuration parameters:
-
-python
-# Model Settings
-MODEL_NAME = "llama3"              # Ollama model
-EMBEDDING_MODEL = "all-MiniLM-L6-v2"  # Sentence transformer
-TEMPERATURE = 0.3                  # LLM creativity control
-
-# RAG Settings
-CHUNK_SIZE = 1000                  # Document chunk size
-RETRIEVAL_COUNT = 5                # Documents per query
-SIMILARITY_THRESHOLD = 0.7         # Minimum relevance score
 
-# Performance Settings
-ENABLE_CACHING = True              # Query response caching
-CACHE_TTL = 3600                   # Cache time-to-live (seconds)
-MAX_MESSAGES = 50                  # Chat history limit
-Customization Options
-1. Add New Service Categories
-python
-# In utils/intents.py, add to _get_default_patterns()
-"custom_category": {
-    "display_name": "Custom Service",
-    "patterns": {
-        "en": [r"\bcustom\b", r"\bpattern\b"],
-        "ar": ["نمط", "مخصص"]
-    }
-}
-2. Modify Document Processing
-python
-# In utils/retriever.py, adjust text splitter
-text_splitter = RecursiveCharacterTextSplitter(
-    chunk_size=1500,      # Increase for complex documents
-    chunk_overlap=300,    # Increase for better context
-    separators=["\n\n", "\n", ".", "!", "?", " ", ""]
-)
-3. Adjust Response Style
-python
-# In utils/prompts.py, modify system prompt
-"system_prompt": """You are a helpful UAE government assistant...
-Focus on: Clear steps, official terminology, Arabic terms when relevant"""
-Environment Variables
-Create .env file for sensitive configurations:
+4. **run the application**
+python -m streamlit run app.py or streamlit run app.py
 
-env
-# System Settings
-DEBUG_MODE=False
-LOG_LEVEL=INFO
-MAX_WORKERS=4
+5. **Open in browser**
+Navigate to http://localhost:8501
 
-# Path Settings
-DATA_PATH=./data
-MODELS_PATH=./models
+### service categories and sample queries
+ Category	      Icon	        Sample Questions
+Visa & Residency	🛂	        "How to renew Emirates ID?"
+                                "Visa requirements for investors"
 
-# Performance
-CACHE_ENABLED=True
-CACHE_SIZE=100
-🏗️ Design Decisions
-1. Offline-First Architecture
-Decision: Use only local, open-source tools
-Rationale:
+Traffic Services	🚗	        "Check traffic fines"
+                                 "Vehicle registration renewal"
 
-Government systems require data sovereignty
+Business Setup	    🏢	         "Business license costs" 
+                                 "DED licensing process"
 
-Eliminates API costs and external dependencies
+Utilities	        ⚡	       "DEWA bill payment"
+                                "New electricity connection"
 
-Ensures operation in restricted network environments
+General Info	    🏛️	             "Government office hours"
+                                  "Emergency contacts"
 
-Meets security and compliance requirements
+## ⚠️ IMPORTANT DISCLAIMER
+🚨 PORTFOLIO DEMONSTRATION PROJECT
 
-Implementation:
+This system is NOT an official UAE government platform. Created to showcase AI engineering and digital transformation capabilities for the UAE/GCC employment market.
 
-Ollama for local LLM inference
+Key Points:
 
-FAISS for vector search (CPU-only)
+All information displayed is simulated for educational purposes
 
-HuggingFace embeddings (download once, use offline)
+No connection to real government systems or databases
 
-2. Hybrid Intent Classification
-Decision: Combine rule-based and statistical approaches
-Rationale:
+Not providing legally binding information
 
-Rule-based provides deterministic results (important for government)
+For official services, visit u.ae
 
-Statistical allows for pattern learning over time
+## 👨‍💻 Author
+Hani Reza
+AI Engineer & Full-Stack Developer
 
-Bilingual support without extensive training data
+https://img.shields.io/badge/LinkedIn-0077B5?logo=linkedin&logoColor=white
+https://img.shields.io/badge/GitHub-181717?logo=github&logoColor=white
+https://img.shields.io/badge/Email-D14836?logo=gmail&logoColor=white
 
-Explainable AI - patterns are transparent
+Looking For: AI/ML Engineering roles in UAE/GCC region with focus on government digital transformation.
 
-Implementation:
-
-Regex patterns for English and Arabic
-
-Confidence scoring based on match quality
-
-Historical query learning for improvement
-
-3. Strict RAG Implementation
-Decision: Enforce response only from retrieved context
-Rationale:
-
-Government information must be accurate and verifiable
-
-Prevents hallucination and misinformation
-
-Provides source transparency for citizens
-
-Builds trust in AI systems
-
-Implementation:
-
-Multiple verification layers
-
-Source citation in responses
-
-Confidence thresholds for escalation
-
-Clear disclaimers for uncertainty
-
-4. Enterprise-Grade Error Handling
-Decision: Graceful degradation and user guidance
-Rationale:
-
-Government services must remain helpful even when AI fails
-
-Professional communication maintains trust
-
-Provides clear next steps for citizens
-
-Logs errors for system improvement
-
-Implementation:
-
-Try-catch blocks at all critical points
-
-User-friendly error messages
-
-Alternative contact information
-
-Session recovery mechanisms
-
-📊 Performance
-Benchmark Results
-Metric	Target	Achieved	Notes
-Response Time	<5 seconds	2-4 seconds	Local processing advantage
-Accuracy	>85%	90%+	Context-bound responses
-Hallucination Rate	<5%	<2%	Strict RAG enforcement
-Arabic Support	Basic	Keyword matching	Full NLP planned
-Concurrent Users	10+	Limited by hardware	Scales with resources
-Optimization Strategies
-Caching Layer
-
-Query-response caching (1-hour TTL)
-
-Document embedding caching
-
-Session state persistence
-
-Performance Monitoring
-
-Real-time statistics dashboard
-
-Query response time tracking
-
-Error rate monitoring
-
-Resource utilization logs
-
-Scalability Considerations
-
-Modular architecture allows component scaling
-
-FAISS supports GPU acceleration if needed
-
-Multiple Ollama instances for load balancing
-
-🔮 Future Enhancements
-Phase 2: Enhanced Capabilities
-Feature	Description	Status
-Arabic NLP	Full Arabic language understanding	Planned
-Voice Interface	Speech-to-text and text-to-speech	Research
-Document Upload	Citizen document processing	Design
-Personalization	User profile and history	Planned
-Phase 3: Advanced Features
-Feature	Description	Benefit
-Predictive Services	Anticipate citizen needs	Proactive assistance
-Multi-modal Input	Image, document, voice processing	Comprehensive support
-API Integration	Connect to government systems (simulated)	Realistic workflow
-Analytics Dashboard	Service usage insights	Continuous improvement
-Phase 4: Production Deployment
-Component	Enhancement	Impact
-Security	Advanced encryption, audit trails	Enterprise security
-Scalability	Kubernetes deployment, load balancing	High availability
-Monitoring	Prometheus, Grafana integration	Operational excellence
-Compliance	Government certification readiness	Official adoption
-⚠️ Disclaimer
-IMPORTANT LEGAL NOTICE
-This is a portfolio project demonstrating AI engineering skills.
-
-This system is NOT:
-
-An official UAE government system or service
-
-Connected to real government databases or APIs
-
-Providing legally binding information or advice
-
-A replacement for official government channels
-
-Endorsed or affiliated with UAE government entities
-
-Simulated Data:
-
-All government documents are simulated examples
-
-Contact information is for demonstration only
-
-Processes and procedures are simplified examples
-
-Fees and timelines are approximate and illustrative
-
-Educational Purpose:
-
-Demonstrates enterprise AI architecture
-
-Shows government service automation concepts
-
-Illustrates AI implementation best practices
-
-Provides portfolio material for AI engineers
-
-For Official Information:
-Always refer to official UAE government sources:
-
-UAE Government Portal: https://u.ae
-
-Relevant ministry websites
-
-Official government service centers
-
-Authorized government representatives
-
-📄 License
+## 📄 License
 This project is licensed under the MIT License - see the LICENSE file for details.
 
-MIT License Summary:
-
-Permits commercial use, modification, distribution
-
-Requires attribution and license notice
-
-Includes no warranty or liability
-
-Compatible with open-source and commercial projects
-
-👥 Contributing
-Contribution Guidelines
-Fork the Repository
-
-Create a Feature Branch
-
-bash
-git checkout -b feature/amazing-feature
-Follow Code Standards
-
-Use Black for formatting
-
-Follow PEP 8 guidelines
-
-Add docstrings for new functions
-
-Include type hints
-
-Test Thoroughly
-
-Run existing tests: pytest
-
-Add tests for new features
-
-Test with sample queries
-
-Submit Pull Request
-
-Clear description of changes
-
-Reference related issues
-
-Update documentation if needed
-
-Code of Conduct
-Professional and respectful communication
-
-Focus on technical excellence
-
-Helpful code reviews
-
-Inclusive and welcoming environment
-
-📞 Contact
-Project Information
-Author: Hani Reza
-LinkedIn: (https://www.linkedin.com/in/mohammad-hani-reza-034001278/)
-GitHub: https://github.com/Hani-Reza
-Email: mhani2850@gmail.com
-
-Professional Inquiries
-For:
-
-AI/ML job opportunities
-
-Government digital transformation projects
-
-Enterprise AI consulting
-
-Technical architecture roles
-
-Technical Support
-GitHub Issues: For bugs and feature requests
-
-Documentation: Check README and code comments
-
-Community: Share implementations and improvements
-
-🙏 Acknowledgments
+## 🙏 Acknowledgments
 UAE Government for digital transformation inspiration
 
-Open Source Community for amazing AI tools
+Streamlit team for the excellent web framework
 
-LangChain Team for the excellent framework
-
-Ollama Developers for easy local LLM deployment
-
-Sentence Transformers Team for quality embeddings
-
-FAISS Team at Facebook AI Research for vector search
+Open-source community for continuous learning resources
 
 <div align="center">
-Built with ❤️ for the AI/ML Community
+Built with ❤️ for the AI Engineering Community
 
 Professional • Production-Ready • Portfolio Project
 
-https://img.shields.io/github/stars/Hani-Reza/uae-smart-gov-ai?style=social
-https://img.shields.io/github/forks/Hani-Reza/uae-smart-gov-ai?style=social
+https://img.shields.io/github/stars/Hani-Reza/UAE-SMART-GOV-AI?style=social
+https://img.shields.io/github/forks/Hani-Reza/UAE-SMART-GOV-AI?style=social
 
-</div>
+</div> ```
+
